@@ -1,0 +1,5 @@
+RewriteEngine On
+RewriteRule ^quienes-somos(?:/index\.html|/)?$ /apartamento/ [R=301,L]
+RewriteRule ^contact(?:/index\.html|/)?$ /reserva-directa/ [R=301,L]
+RewriteCond %{THE_REQUEST} \s/([a-z-]+/)?index\.html[?\s] [NC]
+RewriteRule ^(.*\/)?index\.html$ /$1 [R=301,L]
