@@ -225,3 +225,7 @@ dialog img{max-height:68dvh;object-fit:contain;touch-action:pan-y pinch-zoom}
 .language-suggestion a{font-weight:700;text-underline-offset:.2em}
 .language-suggestion button{border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:1.25rem;min-width:2.75rem;min-height:2.75rem}
 .language-suggestion :focus-visible{outline:2px solid currentColor;outline-offset:2px}
+
+.personal-welcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;max-width:none}
+.personal-welcome-photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
+@media(max-width:650px){.personal-welcome{grid-template-columns:1fr}.personal-welcome-photo{max-width:260px}}
