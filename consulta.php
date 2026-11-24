@@ -2,9 +2,37 @@
 declare(strict_types=1);
 header('Content-Type: text/html; charset=UTF-8');
 header('X-Content-Type-Options: nosniff');
+$english = ($_POST['lang'] ?? '') === 'en';
+
 function result_page(string $title, string $message, int $code): void {
+    global $english;
+
+    $translations = [
+        'Consulta no enviada' => 'Enquiry not sent',
+        'Utiliza el formulario para enviar tu consulta.' => 'Please use the form to send your enquiry.',
+        'El mensaje es demasiado largo.' => 'Your message is too long.',
+        'Revisa los datos' => 'Check your details',
+        'Comprueba los campos del formulario.' => 'Please check the form fields.',
+        'No se ha podido procesar la consulta.' => 'We couldn’t process your enquiry.',
+        'Revisa el teléfono' => 'Check your phone number',
+        'Introduce un número de teléfono válido.' => 'Please enter a valid phone number.',
+        'Comprueba los campos y que la fecha de salida sea posterior a la de entrada.' => 'Check the form fields and make sure your check-out date is after your check-in date.',
+        'Consulta enviada' => 'Enquiry sent',
+        'Gracias por escribirme. Revisaré tu consulta y te responderé personalmente.' => 'Thanks for getting in touch. I’ll look at your enquiry and reply personally.',
+        'No se ha podido enviar' => 'We couldn’t send your enquiry',
+        'Inténtalo de nuevo o utiliza el botón de WhatsApp o el enlace de correo.' => 'Try again, or contact me via WhatsApp or email.',
+    ];
+
+    $lang = $english ? 'en' : 'es';
+    $backUrl = $english ? '/en/book-direct/' : '/reserva-directa/';
+    $backLabel = $english ? 'Back to the enquiry form' : 'Volver a la consulta';
+    if ($english) {
+        $title = $translations[$title];
+        $message = $translations[$message];
+    }
+
     http_response_code($code);
-    echo '<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'.htmlspecialchars($title,ENT_QUOTES,'UTF-8').'</title><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap detail-page"><h1>'.htmlspecialchars($title,ENT_QUOTES,'UTF-8').'</h1><p>'.htmlspecialchars($message,ENT_QUOTES,'UTF-8').'</p><p><a href="/reserva-directa/">Volver a la consulta</a></p></main></body></html>';
+    echo '<!doctype html><html lang="'.$lang.'"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex"><title>'.htmlspecialchars($title,ENT_QUOTES,'UTF-8').'</title><link rel="stylesheet" href="/assets/site.css"></head><body><main class="wrap detail-page"><h1>'.htmlspecialchars($title,ENT_QUOTES,'UTF-8').'</h1><p>'.htmlspecialchars($message,ENT_QUOTES,'UTF-8').'</p><p><a href="'.$backUrl.'">'.$backLabel.'</a></p></main></body></html>';
     exit;
 }
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') result_page('Consulta no enviada','Utiliza el formulario para enviar tu consulta.',405);
