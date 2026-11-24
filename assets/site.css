@@ -139,3 +139,64 @@ nav a[aria-current=page]:not(.button){text-decoration:underline;text-underline-o
 .booking-terms + .booking{margin-top:1.75rem}
 dialog img{height:auto}
 @media(max-width:37rem){.page-links{grid-template-columns:1fr;gap:.75rem}}
+
+.gallery-controls { display:flex; align-items:center; justify-content:center; gap:1rem; padding:.6rem; color:white }
+.gallery-controls button { padding:.55rem .8rem; cursor:pointer }
+.inquiry-form{display:grid;gap:.8rem;width:100%;margin-bottom:1rem}
+.inquiry-form label{display:grid;gap:.25rem}
+.inquiry-form input,.inquiry-form textarea{font:inherit;padding:.7rem;border:1px solid #899b90;border-radius:.25rem;width:100%;color:#17241e;background:#fff}
+.inquiry-form p{font-size:.9rem}.inquiry-form a{text-decoration:underline}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+.trap{position:absolute;left:-10000px;width:1px;height:1px;overflow:hidden}
+@media(max-width:37rem){.form-row{grid-template-columns:1fr}}
+.decor-section{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:clamp(1rem,4vw,3rem)}
+.decor-section p,.arrival-detail p{margin:.8rem 0;color:var(--muted)}
+.decor-section img,.decor-gallery img{display:block;width:100%;object-fit:cover;aspect-ratio:4/3;border-radius:.35rem}
+.decor-gallery{margin-top:1.25rem}
+.arrival-detail{margin-top:2rem}
+.gallery-count{font-size:.86rem}
+.gallery-controls button{min-height:44px}
+dialog img{max-height:68dvh;object-fit:contain;touch-action:pan-y pinch-zoom}
+.booking-actions .inquiry-form{max-width:34rem}
+.inquiry-form input,.inquiry-form textarea{box-sizing:border-box;min-width:0}
+.button.booking-external{background:transparent;color:inherit;border:1px solid currentColor}
+@media(max-width:44rem){.decor-section{grid-template-columns:1fr}}
+.decor-gallery img{object-fit:contain;background:var(--paper)}
+
+.guest-reviews{padding-block:1.45rem 0}
+.guest-reviews-header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.8rem}
+.guest-reviews h2{font-size:clamp(1.75rem,4vw,2.8rem)}
+.guest-reviews-source{margin-top:.5rem;color:var(--muted);font-size:.9rem}
+.guest-reviews-controls:not([hidden]){display:flex;gap:.45rem}
+.guest-reviews-controls button{min-width:44px;min-height:44px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--pine);font:inherit;cursor:pointer}
+.guest-reviews-controls button:hover{background:#eae6da}
+.guest-reviews-track{display:grid;grid-auto-flow:column;grid-auto-columns:min(83%,25rem);gap:.85rem;overflow-x:auto;list-style:none;margin:.85rem 0 0;padding:.2rem .2rem .7rem;scroll-snap-type:x mandatory}
+.guest-reviews-track:focus-visible{outline:2px solid var(--pine);outline-offset:3px}
+.guest-reviews-track li{display:flex;scroll-snap-align:start;border:1px solid var(--line);border-radius:.35rem;background:#fffdf6}
+.guest-reviews-track figure{display:flex;flex-direction:column;justify-content:space-between;gap:1rem;margin:0;padding:clamp(.85rem,3vw,1.4rem)}
+.guest-reviews-track blockquote{margin:0;font-family:var(--serif);font-size:1.22rem;line-height:1.45}
+.guest-reviews-track figcaption{font-size:.85rem;color:var(--muted)}
+.food-guide ul{margin:.85rem 0 0;padding-inline-start:1.2rem}.food-guide li+li{margin-top:.6rem}
+
+/* Identidad visual */
+:root{--paper:#FAF6EC;--pine:#234F16}
+.brand{width:min(275px,38vw);flex:0 0 auto}
+.brand img{display:block;width:100%;height:auto;max-height:6.3rem;object-fit:contain;object-position:left center}
+.top .wrap{min-height:7rem}
+@media(max-width:52rem){.brand{width:min(270px,70vw)}.top .wrap{min-height:0}.brand img{max-height:5.5rem}}
+.notion-content h2{font-size:clamp(1.8rem,4vw,2.7rem);margin-top:2rem}.notion-content h3{margin-top:1.3rem}.notion-content p{margin-top:.8rem}.notion-content a{overflow-wrap:anywhere}
+
+/* Navegación y fotografías de las guías */
+.top nav{flex-wrap:wrap;justify-content:flex-end;gap:.45rem 1.25rem}
+.editorial-image{margin:2rem 0;max-width:54rem}
+.editorial-image img{width:100%;height:auto;max-height:420px;object-fit:cover}
+.editorial-image figcaption{font-size:.78rem;color:var(--muted);margin-top:.4rem}
+@media(max-width:52rem){.top nav{justify-content:flex-start}.editorial-image img{max-height:300px}}
+.guide-photo{margin:1rem 0}.guide-photo img{aspect-ratio:16/10;object-fit:cover;width:100%;height:auto}.guide-photo figcaption{font-size:.75rem;line-height:1.4}
+
+.facts li:nth-child(3n+1){border-left:0}
+@media(max-width:37rem){
+ .facts{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .facts li:nth-child(3n+1){border-left:1px solid var(--line)}
+ .facts li:nth-child(2n+1){border-left:0}
+}

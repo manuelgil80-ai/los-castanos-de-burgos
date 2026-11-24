@@ -1,4 +1,6 @@
 RewriteEngine On
+RewriteCond %{HTTP_HOST} ^apartamentoburgos\.es$ [NC]
+RewriteRule ^ https://www.apartamentoburgos.es%{REQUEST_URI} [R=301,L,NE]
 RewriteRule ^quienes-somos(?:/index\.html|/)?$ /apartamento/ [R=301,L]
 RewriteRule ^contact(?:/index\.html|/)?$ /reserva-directa/ [R=301,L]
 RewriteCond %{THE_REQUEST} \s/([a-z-]+/)?index\.html[?\s] [NC]
