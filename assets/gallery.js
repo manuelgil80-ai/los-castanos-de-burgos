@@ -4,9 +4,19 @@ const largePhoto = viewer.querySelector('img');
 const counter = viewer.querySelector('#photo-count');
 let photos = [], index = 0, label = '', touchStart = null;
 
+const galleryText = document.documentElement.lang === 'en' ? {
+  photo: 'photo',
+  view: title => 'View photos: ' + title,
+  count: total => ' · View ' + total + ' photos'
+} : {
+  photo: 'fotografía',
+  view: title => 'Ver fotos: ' + title,
+  count: total => ' · Ver ' + total + ' fotos'
+};
+
 function showPhoto() {
   largePhoto.src = photos[index];
-  largePhoto.alt = label + ', fotografía ' + (index + 1);
+  largePhoto.alt = label + ', ' + galleryText.photo + ' ' + (index + 1);
   counter.textContent = (index + 1) + ' / ' + photos.length;
 }
 
@@ -18,10 +28,10 @@ function move(offset) {
 for (const link of document.querySelectorAll('.photo-button')) {
   const extra = groups[link.dataset.gallery] || [];
   const title = link.closest('figure').querySelector('figcaption');
-  link.setAttribute('aria-label', 'Ver fotos: ' + title.textContent);
+  link.setAttribute('aria-label', galleryText.view(title.textContent));
   const count = document.createElement('span');
   count.className = 'gallery-count';
-  count.textContent = ' · Ver ' + (extra.length + 1) + ' fotos';
+  count.textContent = galleryText.count(extra.length + 1);
   title.append(count);
 
   link.addEventListener('click', event => {

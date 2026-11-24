@@ -217,3 +217,5 @@ dialog img{max-height:68dvh;object-fit:contain;touch-action:pan-y pinch-zoom}
 .detail-brand img{width:100%;height:auto;max-height:25rem;object-fit:contain}
 @media(max-width:52rem){.top .brand{width:min(340px,75vw)}.top .brand img{max-height:7rem}}
 @media(max-width:42rem){.branded-detail{grid-template-columns:1fr}.branded-detail .detail-intro,.branded-detail > .legal-content,.detail-brand{grid-column:1;grid-row:auto}.detail-brand{width:min(13rem,55%);padding:1.5rem 0 0}.branded-detail > .legal-content{margin-top:1rem}}
+.top nav .language-link{font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:.24em}
+.top nav .language-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
