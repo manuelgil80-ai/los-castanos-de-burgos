@@ -219,3 +219,9 @@ dialog img{max-height:68dvh;object-fit:contain;touch-action:pan-y pinch-zoom}
 @media(max-width:42rem){.branded-detail{grid-template-columns:1fr}.branded-detail .detail-intro,.branded-detail > .legal-content,.detail-brand{grid-column:1;grid-row:auto}.detail-brand{width:min(13rem,55%);padding:1.5rem 0 0}.branded-detail > .legal-content{margin-top:1rem}}
 .top nav .language-link{font-weight:700;white-space:nowrap;text-decoration:underline;text-underline-offset:.24em}
 .top nav .language-link:focus-visible{outline:2px solid currentColor;outline-offset:3px}
+
+.language-suggestion{background:var(--paper);border-block-end:1px solid var(--line)}
+.language-suggestion .wrap{display:flex;justify-content:center;align-items:center;gap:.8rem;padding-block:.4rem}
+.language-suggestion a{font-weight:700;text-underline-offset:.2em}
+.language-suggestion button{border:0;background:transparent;color:inherit;cursor:pointer;font:inherit;font-size:1.25rem;min-width:2.75rem;min-height:2.75rem}
+.language-suggestion :focus-visible{outline:2px solid currentColor;outline-offset:2px}
