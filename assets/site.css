@@ -229,3 +229,12 @@ dialog img{max-height:68dvh;object-fit:contain;touch-action:pan-y pinch-zoom}
 .personal-welcome{display:grid;grid-template-columns:minmax(0,1fr) minmax(180px,260px);gap:clamp(1.5rem,4vw,3.5rem);align-items:center;max-width:none}
 .personal-welcome-photo{display:block;width:100%;aspect-ratio:1;object-fit:cover;border-radius:4px}
 @media(max-width:650px){.personal-welcome{grid-template-columns:1fr}.personal-welcome-photo{max-width:260px}}
+
+.discover-burgos > p{max-width:66ch;color:var(--muted);margin-top:.7rem}
+.burgos-photo-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.25rem;margin:1.5rem 0}
+.burgos-photo-grid figure{margin:0;min-width:0}
+.burgos-photo-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:.35rem}
+.burgos-photo-grid figcaption strong,.burgos-photo-grid figcaption span{display:block}
+.burgos-photo-grid figcaption strong{margin-top:.55rem}
+.burgos-photo-grid figcaption span{color:var(--muted);font-size:.72rem;line-height:1.4;margin-top:.2rem}
+@media(max-width:52rem){.burgos-photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}}
